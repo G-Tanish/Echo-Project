@@ -1,0 +1,113 @@
+/* Core Echo Brand Colors */
+:root {
+  --bs-primary: #ffe600; 
+  --bs-primary-rgb: 255, 230, 0;
+}
+
+/* Dark Mode (Black & Yellow) */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #000000; /* Pure black background */
+  --bs-body-color: #f8f9fa; /* Light text */
+  --bs-tertiary-bg: #111111; /* Slightly lighter black for cards */
+  --bs-link-color: #ffe600;
+  --bs-link-hover-color: #e6cc00;
+}
+
+[data-bs-theme="dark"] .btn-primary {
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .modal-content,
+[data-bs-theme="dark"] .list-group-item {
+  background-color: var(--bs-tertiary-bg);
+  border-color: #222222;
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .navbar {
+  background-color: #000000 !important;
+  border-bottom: 1px solid #222222;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: #888888 !important; /* Theme mute color */
+}
+
+/* Light Mode (Pastel Yellow) */
+[data-bs-theme="light"] {
+  --bs-body-bg: #fefce8; /* Pastel yellow background */
+  --bs-body-color: #1a1a1a; /* Dark text */
+  --bs-tertiary-bg: #ffffff; /* White cards for contrast against pastel yellow */
+  --bs-primary: #374151; /* Dark Slate for contrast */
+  --bs-link-color: #4b5563;
+  --bs-link-hover-color: #1f2937;
+}
+
+[data-bs-theme="light"] .btn-primary {
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: #ffffff !important;
+  font-weight: 600;
+}
+
+[data-bs-theme="light"] .card,
+[data-bs-theme="light"] .modal-content,
+[data-bs-theme="light"] .list-group-item {
+  background-color: var(--bs-tertiary-bg);
+  border-color: #f0eada;
+  color: var(--bs-body-color);
+}
+
+[data-bs-theme="light"] .navbar {
+  background-color: #fefce8 !important;
+  border-bottom: 1px solid #f0eada;
+}
+
+[data-bs-theme="light"] .text-muted {
+  color: #6b7280 !important; /* Theme mute color */
+}
+
+/* Ensure body obeys theme variables globally */
+body {
+  background-color: var(--bs-body-bg) !important;
+  color: var(--bs-body-color) !important;
+}
+
+/* Dynamic Text Overrides for Titles and Content */
+.theme-text {
+  color: var(--bs-body-color) !important;
+}
+
+/* Like Button Active State (Red in both themes) */
+.like-active {
+  color: #f91880 !important; 
+}
+
+/* Follower Only Privacy Badge */
+.privacy-badge {
+  background-color: #f3f4f6 !important;
+  color: #6b7280 !important; 
+  border: 1px solid #e5e7eb !important;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+[data-bs-theme="dark"] .privacy-badge {
+  background-color: #222222 !important;
+  color: #888888 !important;
+  border-color: #333333 !important;
+}
+
+/* Theme Toggle Switch */
+.theme-toggle-wrapper { display: flex; align-items: center; cursor: pointer; }
+.theme-toggle { position: relative; width: 60px; height: 32px; background-color: #222; border-radius: 30px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; transition: background-color 0.3s; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2); }
+[data-bs-theme="light"] .theme-toggle { background-color: #d1d5db; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); }
+.theme-toggle-icon { width: 14px; height: 14px; z-index: 1; color: #888; transition: color 0.3s; }
+[data-bs-theme="light"] .theme-toggle-icon.sun { color: #fff; }
+[data-bs-theme="dark"] .theme-toggle-icon.moon { color: #1f2937; }
+.theme-toggle-circle { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; background-color: #f3f4f6; border-radius: 50%; transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1); box-shadow: 0 2px 4px rgba(0,0,0,0.2); z-index: 0; }
+[data-bs-theme="dark"] .theme-toggle-circle { transform: translateX(28px); }
